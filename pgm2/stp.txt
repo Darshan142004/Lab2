@@ -1,0 +1,35 @@
+# Step 1: Navigate to project
+cd pgm2
+
+# Step 2: Install dependencies
+npm install
+
+# Step 3: Build application locally
+npm run build
+
+# Step 4: Build Docker image
+docker build -t program-2 .
+
+# Step 5: Check Docker image
+docker images
+
+# Step 6: Run Docker container
+docker run -d -p 3000:3000 --name program-2-container program-2
+
+# Step 7: Check running container
+docker ps
+
+# Step 8: Check container logs
+docker logs program-2-container
+
+# Step 9: Test in browser
+# http://localhost:3000
+
+# Step 10: Stop container
+docker stop program-2-container
+
+# Step 11: Remove container
+docker rm program-2-container
+
+# Step 12: Remove Docker image
+docker rmi program-2

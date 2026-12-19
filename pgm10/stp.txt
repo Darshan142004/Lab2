@@ -1,0 +1,50 @@
+# Step 1: Create project folder
+mkdir Program-10
+cd Program-10
+
+# Step 2: Start Minikube
+minikube start --cpus=2 --memory=4096 --driver=docker
+
+# Step 3: Check Minikube status
+minikube status
+
+# Step 4: Open Kubernetes Dashboard
+minikube dashboard
+
+# Step 5: Create YAML files
+nano deployment.yaml
+nano service.yaml
+
+# Step 6: Apply Deployment
+kubectl apply -f deployment.yaml
+
+# Step 7: Apply Service
+kubectl apply -f service.yaml
+
+# Step 8: Monitor Pods
+kubectl get pods
+
+# Step 9: Check Nodes
+kubectl get nodes
+
+# Step 10: Check Services
+kubectl get svc
+
+# Step 11: Check Pod Logs
+kubectl get pods
+kubectl logs <pod-name>
+
+# Step 12: Describe Pods
+kubectl describe pods
+
+# Step 13: Access Application
+minikube service nginx-service
+
+# Step 14: Monitor using Dashboard
+minikube dashboard
+
+# Step 15: Cleanup Deployment
+kubectl delete -f deployment.yaml
+
+# Step 16: Delete Service
+kubectl delete -f service.yaml

@@ -1,0 +1,47 @@
+# Step 1: Navigate to project
+cd pgm6
+
+# Step 2: Install dependencies
+npm install
+
+# Step 3: Build Docker image
+docker build -t program-6 .
+
+# Step 4: Check images
+docker images
+
+# Step 5: Tag image for Docker Hub
+docker tag program-6 DOCKERHUB_USERNAME/program-6:latest
+
+# Step 6: Login to Docker Hub
+docker login -u DOCKERHUB_USERNAME
+
+# Step 7: Push to Docker Hub
+docker push DOCKERHUB_USERNAME/program-6:latest
+
+# Step 8: Tag image for GHCR
+docker tag program-6 ghcr.io/GITHUB_USERNAME/program-6:latest
+
+# Step 9: Login to GHCR
+read -s -p "GitHub PAT: " GITHUB_PAT
+echo
+echo "$GITHUB_PAT" | docker login ghcr.io -u GITHUB_USERNAME --password-stdin
+unset GITHUB_PAT
+
+# Step 10: Push to GHCR
+docker push ghcr.io/GITHUB_USERNAME/program-6:latest
+
+# Step 11: Initialize Git
+git init
+git branch -M main
+
+# Step 12: Connect GitHub repository
+git remote add origin https://github.com/GITHUB_USERNAME/program-6.git
+
+# Step 13: Push source code
+git add .
+git commit -m "Initial commit"
+git push -u origin main
+
+# Step 14: Verify images
+docker images

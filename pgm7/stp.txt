@@ -1,0 +1,45 @@
+
+# Step 1: Check prerequisites
+docker --version
+minikube version
+kubectl version --client
+
+# Step 2: Start Minikube
+minikube start
+
+# Step 3: Check Minikube status
+minikube status
+
+# Step 4: Create project folder
+mkdir -p Program-7
+cd Program-7
+
+# Step 5: Create YAML file
+nano nginx-deployment.yaml
+
+# Step 6: Apply Deployment
+kubectl apply -f nginx-deployment.yaml
+
+# Step 7: Check Deployment
+kubectl get deployments
+
+# Step 8: Check Pods
+kubectl get pods
+
+# Step 9: Expose Deployment as Service
+kubectl expose deployment nginx-deployment \
+--type=NodePort \
+--port=80
+
+# Step 10: Check Service
+kubectl get services
+
+# Step 11: Access Web Application
+minikube service nginx-deployment
+
+# Step 12: Check Service URL (alternative)
+minikube service nginx-deployment --url
+
+# Step 13: Cleanup
+kubectl delete service nginx-deployment
+kubectl delete deployment nginx-deployment

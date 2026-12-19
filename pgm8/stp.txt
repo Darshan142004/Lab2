@@ -1,0 +1,33 @@
+
+# Program 8 - Kubernetes Python Pod
+
+# Step 1: Create project folder
+mkdir Program-8
+cd Program-8
+
+# Step 2: Create YAML file
+nano python-pod.yaml
+
+# Step 3: Start Minikube
+minikube start --driver=docker
+
+# Step 4: Check Minikube status
+minikube status
+
+# Step 5: Apply YAML file
+kubectl apply -f python-pod.yaml
+
+# Step 6: Check Pod status
+kubectl get pods
+
+# Step 7: Check Python version
+kubectl exec -it python-pod -- python --version
+
+# Step 8: Execute Hello Students
+kubectl exec -it python-pod -- python -c "print('Hello Students!')"
+
+# Step 9: Accept user input and calculate sum
+kubectl exec -it python-pod -- python -c "a=int(input('Enter a: ')); b=int(input('Enter b: ')); print('Sum =', a+b)"
+
+# Step 10: Delete Pod
+kubectl delete -f python-pod.yaml

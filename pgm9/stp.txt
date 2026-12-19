@@ -1,0 +1,45 @@
+
+# Program 9 - Kubernetes Labels and Namespaces
+
+# Step 1: Create project folder
+mkdir Program-9
+cd Program-9
+
+# Step 2: Create namespaces.yaml
+nano namespaces.yaml
+
+# Step 3: Create pods.yaml
+nano pods.yaml
+
+# Step 4: Start Minikube
+minikube start --driver=docker
+
+# Step 5: Check Minikube status
+minikube status
+
+# Step 6: Apply Namespaces
+kubectl apply -f namespaces.yaml
+
+# Step 7: Apply Pods
+kubectl apply -f pods.yaml
+
+# Step 8: Verify Pods in dev namespace
+kubectl get pods -n dev
+
+# Step 9: Verify Pods in prod namespace
+kubectl get pods -n prod
+
+# Step 10: Check all Pods
+kubectl get pods -A
+
+# Step 11: Filter frontend Pods in dev
+kubectl get pods -n dev -l app=frontend
+
+# Step 12: Filter backend Pods in prod
+kubectl get pods -n prod -l app=backend
+
+# Step 13: Delete Pods
+kubectl delete -f pods.yaml
+
+# Step 14: Delete Namespaces
+kubectl delete -f namespaces.yaml

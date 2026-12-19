@@ -1,0 +1,15 @@
+
+{
+  "name": "pgm2",
+  "version": "1.0.0",
+  "description": "Node.js application using multi-stage Dockerfile",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node dist/index.js",
+    "build": "mkdir -p dist && cp -r src/* dist/"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+

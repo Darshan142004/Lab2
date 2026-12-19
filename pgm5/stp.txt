@@ -1,0 +1,25 @@
+cd pgm5
+
+# Step 3: Build and run Jenkins
+docker compose up -d --build
+
+# Step 4: Check Docker images
+docker images
+
+# Step 5: Check running container
+docker ps
+
+# Step 6: View Jenkins logs
+docker compose logs jenkins
+
+# Step 7: Get Jenkins initial password
+docker exec jenkins-ci cat /var/jenkins_home/secrets/initialAdminPassword
+
+# Step 8: Open Jenkins
+# http://localhost:8080
+
+# Step 9: Stop Jenkins
+docker compose down
+
+# Step 10: Remove Docker image
+docker image rm program5-jenkins:latest
