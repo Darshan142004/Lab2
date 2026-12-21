@@ -44,3 +44,14 @@ minikube service nginx-deployment --url
 kubectl delete service nginx-deployment
 kubectl delete deployment nginx-deployment
 
+kubectl create deployment nginx-deployment \
+--image=nginx:latest \
+--replicas=2 \
+--port=80 \
+--dry-run=client -o yaml > nginx-deployment.yaml
+
+
+kubectl create service nodeport nginx-service \
+--tcp=80:80 \
+--node-port=30080 \
+--dry-run=client -o yaml > nginx-service.yaml
