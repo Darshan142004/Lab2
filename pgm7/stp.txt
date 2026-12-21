@@ -43,3 +43,4 @@ minikube service nginx-deployment --url
 # Step 13: Cleanup
 kubectl delete service nginx-deployment
 kubectl delete deployment nginx-deployment
+
